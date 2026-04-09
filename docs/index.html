@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intel Dashboard — Diesel & Guerra</title>
+<style>
+:root{
+  --bg-primary:#ffffff;--bg-secondary:#f5f5f3;--bg-tertiary:#eeede8;
+  --text-primary:#1a1a18;--text-secondary:#5f5e5a;
+  --border:rgba(0,0,0,0.11);--border-md:rgba(0,0,0,0.20);
+  --warn-bg:#faeeda;--warn-txt:#633806;
+  --danger-bg:#fcebeb;--danger-txt:#791f1f;
+  --info-bg:#e6f1fb;--info-txt:#0c447c;
+  --ok-bg:#eaf3de;--ok-txt:#27500a;
+  --radius-md:8px;--radius-lg:12px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg-primary:#1c1c1a;--bg-secondary:#252523;--bg-tertiary:#2e2e2c;
+    --text-primary:#f0efe8;--text-secondary:#b4b2a9;
+    --border:rgba(255,255,255,0.09);--border-md:rgba(255,255,255,0.18);
+    --warn-bg:#412402;--warn-txt:#fac775;
+    --danger-bg:#501313;--danger-txt:#f09595;
+    --info-bg:#042c53;--info-txt:#85b7eb;
+    --ok-bg:#173404;--ok-txt:#c0dd97;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg-tertiary);color:var(--text-primary);min-height:100vh;}
+.wrap{max-width:1140px;margin:0 auto;padding:1.5rem;}
+.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid var(--border);padding-bottom:.85rem;margin-bottom:1.25rem;}
+.topbar-l{display:flex;align-items:center;gap:10px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#e24b4a;animation:pulse 1.4s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.2;}}
+.logo{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--text-secondary);text-transform:uppercase;}
+.ts{font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums;}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px;}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.card{background:var(--bg-primary);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem;}
+.ct{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--text-secondary);text-transform:uppercase;margin-bottom:.65rem;display:flex;align-items:center;gap:6px;}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.d-red{background:#e24b4a;}.d-amber{background:#ef9f27;}.d-blue{background:#378add;}.d-green{background:#639922;}.d-teal{background:#1d9e75;}
+.big{font-size:28px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1;}
+.sub{font-size:11px;color:var(--text-secondary);margin-top:3px;}
+.delta{font-size:12px;font-weight:500;margin-top:6px;}
+.up{color:#e24b4a;}.dn{color:#639922;}.nt{color:var(--text-secondary);}
+.spark-wrap{margin-top:9px;}
+canvas{display:block;}
+.badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:var(--radius-md);}
+.b-warn{background:var(--warn-bg);color:var(--warn-txt);}
+.b-danger{background:var(--danger-bg);color:var(--danger-txt);}
+.b-info{background:var(--info-bg);color:var(--info-txt);}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;}
+.feed{display:flex;flex-direction:column;gap:8px;}
+.ni{border-left:2px solid var(--border-md);padding-left:9px;}
+.ni.critical{border-left-color:#e24b4a;}.ni.warning{border-left-color:#ef9f27;}.ni.info{border-left-color:#378add;}
+.nt2{font-size:11px;color:var(--text-secondary);margin-bottom:2px;}
+.nb{font-size:13px;line-height:1.5;}
+.shimmer{height:12px;background:var(--border);border-radius:4px;margin-bottom:7px;animation:shim 1.2s infinite;}
+@keyframes shim{0%,100%{opacity:.3;}50%{opacity:.8;}}
+.hdr2{display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem;}
+.rbtn{font-size:11px;padding:4px 10px;background:transparent;border:0.5px solid var(--border-md);border-radius:var(--radius-md);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;gap:5px;}
+.rbtn:hover{background:var(--bg-secondary);}
+.rbtn.loading{opacity:.5;pointer-events:none;}
+.spin{width:10px;height:10px;border:1.5px solid var(--border-md);border-top-color:#378add;border-radius:50%;animation:sp .7s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.brent-loading{font-size:13px;color:var(--text-secondary);margin-top:6px;}
+@media(max-width:800px){.row4{grid-template-columns:repeat(2,minmax(0,1fr));}.row2{grid-template-columns:1fr;}}
+@media(max-width:480px){.row4{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="topbar-l">
+      <div class="live-dot"></div>
+      <span class="logo">Intel Dashboard — Diesel &amp; Guerra</span>
+    </div>
+    <span class="ts" id="clk">—</span>
+  </div>
+
+  <div class="row4">
+    <div class="card">
+      <div class="ct"><span class="dot d-amber"></span>Diesel S-10 bomba</div>
+      <div class="big">R$ 6,41</div>
+      <div class="sub">Média nacional (ANP)</div>
+      <div class="delta up">▲ +0,09 na semana</div>
+      <div class="spark-wrap"><canvas id="sp1" height="48"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="ct"><span class="dot d-blue"></span>Petrobras refinaria</div>
+      <div class="big">R$ 3,82</div>
+      <div class="sub">Preço ex-refinaria</div>
+      <div class="delta nt">— Sem reajuste recente</div>
+      <div class="spark-wrap"><canvas id="sp2" height="48"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="ct"><span class="dot d-red"></span>Defasagem Petrobras</div>
+      <div class="big">6,2%</div>
+      <div class="sub">vs. paridade PPI (ABICOM)</div>
+      <div class="badges">
+        <span class="badge b-warn">Defasado</span>
+        <span class="badge b-danger">Pressão alta</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="hdr2">
+        <div class="ct" style="margin-bottom:0;"><span class="dot d-teal"></span>Brent crude (ao vivo)</div>
+        <button class="rbtn" id="btn-brent" onclick="fetchBrent()">
+          <span id="sp-brent" style="display:none;" class="spin"></span>
+          <span id="lbl-brent">↻</span>
+        </button>
+      </div>
+      <div id="brent-val" class="brent-loading">Carregando...</div>
+      <div id="brent-delta" class="delta nt"></div>
+      <div id="brent-sub" class="sub" style="margin-top:3px;"></div>
+      <div class="spark-wrap"><canvas id="sp3" height="48"></canvas></div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <div class="hdr2">
+        <div class="ct" style="margin-bottom:0;"><span class="dot d-red"></span>Últimas notícias — guerra &amp; petróleo</div>
+        <button class="rbtn" id="btn-news" onclick="fetchNews()">
+          <span id="sp-news" style="display:none;" class="spin"></span>
+          <span id="lbl-news">↻ Atualizar</span>
+        </button>
+      </div>
+      <div class="feed" id="feed-news">
+        <div class="shimmer" style="width:90%"></div>
+        <div class="shimmer" style="width:74%"></div>
+        <div class="shimmer" style="width:83%"></div>
+        <div class="shimmer" style="width:60%"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="hdr2">
+        <div class="ct" style="margin-bottom:0;"><span class="dot d-amber"></span>Análise — impacto para transportadoras</div>
+        <button class="rbtn" id="btn-ana" onclick="fetchAnalysis()">
+          <span id="sp-ana" style="display:none;" class="spin"></span>
+          <span id="lbl-ana">↻ Analisar</span>
+        </button>
+      </div>
+      <div class="feed" id="feed-ana">
+        <div class="shimmer" style="width:95%"></div>
+        <div class="shimmer" style="width:70%"></div>
+        <div class="shimmer" style="width:82%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROXY_URL = "https://lpljcfvhwwpgqeyincub.supabase.co/functions/v1/anthropic-proxy";
+
+setInterval(()=>{document.getElementById('clk').textContent=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'medium'});},1000);
+document.getElementById('clk').textContent=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'medium'});
+
+function spark(id,data,hex){
+  const c=document.getElementById(id);if(!c)return;
+  const dpr=window.devicePixelRatio||1;
+  const w=c.parentElement.clientWidth||200;
+  c.width=w*dpr;c.height=48*dpr;c.style.width=w+'px';c.style.height='48px';
+  const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+  const mn=Math.min(...data)-.05,mx=Math.max(...data)+.05,rng=mx-mn;
+  const pts=data.map((v,i)=>({x:(i/(data.length-1))*w,y:42-((v-mn)/rng)*36}));
+  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+  for(let i=1;i<pts.length;i++){const cp={x:(pts[i-1].x+pts[i].x)/2,y:pts[i-1].y};ctx.bezierCurveTo(cp.x,cp.y,cp.x,pts[i].y,pts[i].x,pts[i].y);}
+  ctx.strokeStyle=hex;ctx.lineWidth=2;ctx.stroke();
+  ctx.lineTo(pts[pts.length-1].x,48);ctx.lineTo(pts[0].x,48);ctx.closePath();
+  ctx.fillStyle=hex+'28';ctx.fill();
+  const lp=pts[pts.length-1];
+  ctx.beginPath();ctx.arc(lp.x,lp.y,3.5,0,Math.PI*2);ctx.fillStyle=hex;ctx.fill();
+}
+setTimeout(()=>{
+  spark('sp1',[5.89,5.97,6.05,6.15,6.19,6.28,6.31,6.38,6.41],'#ef9f27');
+  spark('sp2',[3.55,3.60,3.67,3.70,3.74,3.78,3.80,3.82,3.82],'#378add');
+},150);
+
+async function callClaude(system,user){
+  const r=await fetch(PROXY_URL,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,tools:[{type:'web_search_20250305',name:'web_search'}],system,messages:[{role:'user',content:user}]})
+  });
+  const d=await r.json();
+  if(d.error)throw new Error(d.error.message);
+  return d.content.filter(b=>b.type==='text').map(b=>b.text).join('\n');
+}
+
+function setBtn(id,loading){
+  const btn=document.getElementById('btn-'+id);
+  const sp=document.getElementById('sp-'+id);
+  const lbl=document.getElementById('lbl-'+id);
+  if(loading){btn.classList.add('loading');sp.style.display='block';lbl.textContent=id==='brent'?'':' ...';}
+  else{btn.classList.remove('loading');sp.style.display='none';lbl.textContent=id==='brent'?'↻':'↻ Atualizar';}
+}
+
+async function fetchBrent(){
+  setBtn('brent',true);
+  document.getElementById('brent-val').textContent='Buscando...';
+  try{
+    const sys=`Sistema de monitoramento de commodities. Busque o preço atual do Brent Crude Oil.
+Responda SOMENTE JSON puro sem markdown:
+{"price":"XX.XX","delta":"▲ +X.XX (+X.X%) hoje","context":"1 frase de contexto sobre o movimento","series":[8 valores float do mais antigo ao atual terminando com o preço atual]}`;
+    const raw=await callClaude(sys,'Preço atual do petróleo Brent Crude hoje? Data: '+new Date().toLocaleDateString('pt-BR'));
+    const j=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    document.getElementById('brent-val').innerHTML=`<span style="font-size:28px;font-weight:500;font-variant-numeric:tabular-nums;">$ ${parseFloat(j.price).toFixed(2)}</span>`;
+    const isUp=j.delta.includes('▲');
+    document.getElementById('brent-delta').className='delta '+(isUp?'up':'dn');
+    document.getElementById('brent-delta').textContent=j.delta;
+    document.getElementById('brent-sub').textContent=j.context;
+    if(j.series&&j.series.length>1)setTimeout(()=>spark('sp3',j.series.map(Number),'#1d9e75'),80);
+  }catch(e){document.getElementById('brent-val').textContent='Erro: '+e.message;}
+  setBtn('brent',false);
+}
+
+async function fetchNews(){
+  setBtn('news',true);
+  const feed=document.getElementById('feed-news');
+  feed.innerHTML='<div class="shimmer" style="width:90%"></div><div class="shimmer" style="width:74%"></div><div class="shimmer" style="width:83%"></div><div class="shimmer" style="width:60%"></div>';
+  try{
+    const sys=`Analista de inteligência geopolítica e energética. Busque notícias REAIS atuais.
+Responda SOMENTE JSON puro sem markdown:
+{"items":[{"time":"há Xh","severity":"critical|warning|info","text":"resumo em 1-2 frases"},...]}
+Exatamente 5 itens reais. Foco: guerra Rússia-Ucrânia, conflitos Oriente Médio, OPEP+, Brent, diesel Brasil, Petrobras.`;
+    const raw=await callClaude(sys,'Busque as 5 notícias mais recentes sobre petróleo, guerra e combustíveis. Data: '+new Date().toLocaleDateString('pt-BR'));
+    const j=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    feed.innerHTML='';
+    j.items.forEach(it=>{const d=document.createElement('div');d.className='ni '+it.severity;d.innerHTML=`<div class="nt2">${it.time}</div><div class="nb">${it.text}</div>`;feed.appendChild(d);});
+  }catch(e){feed.innerHTML='<div class="ni warning"><div class="nt2">erro</div><div class="nb">'+e.message+'</div></div>';}
+  setBtn('news',false);
+  document.getElementById('lbl-news').textContent='↻ Atualizar';
+}
+
+async function fetchAnalysis(){
+  setBtn('ana',true);
+  const feed=document.getElementById('feed-ana');
+  feed.innerHTML='<div class="shimmer" style="width:95%"></div><div class="shimmer" style="width:70%"></div><div class="shimmer" style="width:82%"></div>';
+  try{
+    const sys=`Analista sênior de custos para transportadoras brasileiras.
+Responda SOMENTE JSON puro sem markdown:
+{"items":[{"time":"tema curto","severity":"critical|warning|info","text":"análise em 1-2 frases"},...]}
+Exatamente 4 itens: risco reajuste Petrobras, impacto no frete, câmbio USD/BRL, custo operacional próximas semanas.`;
+    const raw=await callClaude(sys,'Impacto do cenário atual (Brent, guerra, câmbio) para transportadoras brasileiras? Data: '+new Date().toLocaleDateString('pt-BR'));
+    const j=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    feed.innerHTML='';
+    j.items.forEach(it=>{const d=document.createElement('div');d.className='ni '+it.severity;d.innerHTML=`<div class="nt2">${it.time}</div><div class="nb">${it.text}</div>`;feed.appendChild(d);});
+  }catch(e){feed.innerHTML='<div class="ni warning"><div class="nt2">erro</div><div class="nb">'+e.message+'</div></div>';}
+  setBtn('ana',false);
+  document.getElementById('lbl-ana').textContent='↻ Analisar';
+}
+
+fetchBrent();fetchNews();fetchAnalysis();
+setInterval(fetchBrent,5*60*1000);
+</script>
+</body>
+</html>
