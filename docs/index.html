@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Intel Dashboard — Diesel & Guerra</title>
+<title>Diesel S10 — Monitor de Preços Brasil</title>
 <style>
 :root{
   --bg-primary:#ffffff;--bg-secondary:#f5f5f3;--bg-tertiary:#eeede8;
@@ -24,241 +24,289 @@
     --danger-bg:#501313;--danger-txt:#f09595;
     --info-bg:#042c53;--info-txt:#85b7eb;
     --ok-bg:#173404;--ok-txt:#c0dd97;
+    --tag-war-bg:#501313;--tag-war-txt:#f09595;
+    --tag-petro-bg:#412402;--tag-petro-txt:#fac775;
+    --tag-gov-bg:#042c53;--tag-gov-txt:#85b7eb;
+    --tag-mkt-bg:#173404;--tag-mkt-txt:#c0dd97;
+  }
+}
+@media(prefers-color-scheme:light){
+  :root{
+    --tag-war-bg:#fcebeb;--tag-war-txt:#791f1f;
+    --tag-petro-bg:#faeeda;--tag-petro-txt:#633806;
+    --tag-gov-bg:#e6f1fb;--tag-gov-txt:#0c447c;
+    --tag-mkt-bg:#eaf3de;--tag-mkt-txt:#27500a;
   }
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg-tertiary);color:var(--text-primary);min-height:100vh;}
-.wrap{max-width:1140px;margin:0 auto;padding:1.5rem;}
+.wrap{max-width:1200px;margin:0 auto;padding:1.5rem;}
 .topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid var(--border);padding-bottom:.85rem;margin-bottom:1.25rem;}
 .topbar-l{display:flex;align-items:center;gap:10px;}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#e24b4a;animation:pulse 1.4s infinite;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.2;}}
 .logo{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--text-secondary);text-transform:uppercase;}
 .ts{font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums;}
-.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px;}
-.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-.card{background:var(--bg-primary);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem;}
-.ct{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--text-secondary);text-transform:uppercase;margin-bottom:.65rem;display:flex;align-items:center;gap:6px;}
-.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
-.d-red{background:#e24b4a;}.d-amber{background:#ef9f27;}.d-blue{background:#378add;}.d-green{background:#639922;}.d-teal{background:#1d9e75;}
-.big{font-size:28px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1;}
-.sub{font-size:11px;color:var(--text-secondary);margin-top:3px;}
-.delta{font-size:12px;font-weight:500;margin-top:6px;}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+.mc{background:var(--bg-primary);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem;}
+.mc-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px;}
+.mc-val{font-size:26px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1;}
+.mc-sub{font-size:11px;color:var(--text-secondary);margin-top:4px;}
 .up{color:#e24b4a;}.dn{color:#639922;}.nt{color:var(--text-secondary);}
-.spark-wrap{margin-top:9px;}
-canvas{display:block;}
-.badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:var(--radius-md);}
-.b-warn{background:var(--warn-bg);color:var(--warn-txt);}
-.b-danger{background:var(--danger-bg);color:var(--danger-txt);}
-.b-info{background:var(--info-bg);color:var(--info-txt);}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;}
-.feed{display:flex;flex-direction:column;gap:8px;}
-.ni{border-left:2px solid var(--border-md);padding-left:9px;}
-.ni.critical{border-left-color:#e24b4a;}.ni.warning{border-left-color:#ef9f27;}.ni.info{border-left-color:#378add;}
-.nt2{font-size:11px;color:var(--text-secondary);margin-bottom:2px;}
-.nb{font-size:13px;line-height:1.5;}
-.shimmer{height:12px;background:var(--border);border-radius:4px;margin-bottom:7px;animation:shim 1.2s infinite;}
-@keyframes shim{0%,100%{opacity:.3;}50%{opacity:.8;}}
-.hdr2{display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem;}
-.rbtn{font-size:11px;padding:4px 10px;background:transparent;border:0.5px solid var(--border-md);border-radius:var(--radius-md);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;gap:5px;}
-.rbtn:hover{background:var(--bg-secondary);}
-.rbtn.loading{opacity:.5;pointer-events:none;}
-.spin{width:10px;height:10px;border:1.5px solid var(--border-md);border-top-color:#378add;border-radius:50%;animation:sp .7s linear infinite;}
-@keyframes sp{to{transform:rotate(360deg);}}
-.brent-loading{font-size:13px;color:var(--text-secondary);margin-top:6px;}
-@media(max-width:800px){.row4{grid-template-columns:repeat(2,minmax(0,1fr));}.row2{grid-template-columns:1fr;}}
-@media(max-width:480px){.row4{grid-template-columns:1fr;}}
+.card{background:var(--bg-primary);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem;margin-bottom:12px;}
+.card-title{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:.85rem;display:flex;align-items:center;gap:6px;}
+.cdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.d-amber{background:#ef9f27;}.d-red{background:#e24b4a;}.d-blue{background:#378add;}.d-teal{background:#1d9e75;}
+.chart-wrap{position:relative;width:100%;height:300px;}
+.legend{display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap;}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-secondary);}
+.leg-sq{width:10px;height:10px;border-radius:2px;}
+.events-list{display:flex;flex-direction:column;gap:10px;}
+.ev{display:flex;gap:10px;align-items:flex-start;}
+.ev-date{font-size:11px;font-weight:600;color:var(--text-secondary);white-space:nowrap;padding-top:2px;min-width:52px;}
+.ev-dot-wrap{display:flex;flex-direction:column;align-items:center;padding-top:4px;}
+.ev-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.ev-line{width:1.5px;background:var(--border);flex:1;min-height:18px;margin-top:3px;}
+.ev-tag{font-size:10px;font-weight:600;padding:1px 7px;border-radius:4px;display:inline-block;margin-bottom:3px;}
+.tag-war{background:var(--tag-war-bg);color:var(--tag-war-txt);}
+.tag-petro{background:var(--tag-petro-bg);color:var(--tag-petro-txt);}
+.tag-gov{background:var(--tag-gov-bg);color:var(--tag-gov-txt);}
+.tag-mkt{background:var(--tag-mkt-bg);color:var(--tag-mkt-txt);}
+.ev-text{font-size:13px;line-height:1.5;}
+.ev-impact{font-size:11px;color:var(--text-secondary);margin-top:2px;}
+.regions-wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}
+.state-region{}
+.region-title{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px;padding-bottom:4px;border-bottom:0.5px solid var(--border);}
+.state-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--border);}
+.state-row:last-child{border-bottom:none;}
+.state-uf{font-size:12px;font-weight:600;}
+.state-price{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;}
+.state-var{font-size:11px;font-weight:600;}
+.var-high{color:#e24b4a;}.var-mid{color:#ef9f27;}.var-low{color:#639922;}
+.footer{text-align:center;font-size:11px;color:var(--text-secondary);padding-top:8px;border-top:0.5px solid var(--border);}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.regions-wrap{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:500px){.metrics{grid-template-columns:1fr 1fr;}.regions-wrap{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <div class="topbar">
     <div class="topbar-l">
       <div class="live-dot"></div>
-      <span class="logo">Intel Dashboard — Diesel &amp; Guerra</span>
+      <span class="logo">Diesel S10 — Monitor de Preços Brasil</span>
     </div>
     <span class="ts" id="clk">—</span>
   </div>
 
-  <div class="row4">
-    <div class="card">
-      <div class="ct"><span class="dot d-amber"></span>Diesel S-10 bomba</div>
-      <div class="big">R$ 6,41</div>
-      <div class="sub">Média nacional (ANP)</div>
-      <div class="delta up">▲ +0,09 na semana</div>
-      <div class="spark-wrap"><canvas id="sp1" height="48"></canvas></div>
+  <div class="metrics">
+    <div class="mc">
+      <div class="mc-label">Preço médio hoje</div>
+      <div class="mc-val">R$ 7,46</div>
+      <div class="mc-sub">Diesel S10 — bomba</div>
     </div>
-
-    <div class="card">
-      <div class="ct"><span class="dot d-blue"></span>Petrobras refinaria</div>
-      <div class="big">R$ 3,82</div>
-      <div class="sub">Preço ex-refinaria</div>
-      <div class="delta nt">— Sem reajuste recente</div>
-      <div class="spark-wrap"><canvas id="sp2" height="48"></canvas></div>
+    <div class="mc">
+      <div class="mc-label">Variação desde 27/fev</div>
+      <div class="mc-val up">+R$ 1,82</div>
+      <div class="mc-sub">+32,3% em 39 dias</div>
     </div>
-
-    <div class="card">
-      <div class="ct"><span class="dot d-red"></span>Defasagem Petrobras</div>
-      <div class="big">6,2%</div>
-      <div class="sub">vs. paridade PPI (ABICOM)</div>
-      <div class="badges">
-        <span class="badge b-warn">Defasado</span>
-        <span class="badge b-danger">Pressão alta</span>
-      </div>
+    <div class="mc">
+      <div class="mc-label">Petrobras refinaria</div>
+      <div class="mc-val">R$ 3,69</div>
+      <div class="mc-sub">Último reajuste: 14/mar</div>
     </div>
-
-    <div class="card">
-      <div class="hdr2">
-        <div class="ct" style="margin-bottom:0;"><span class="dot d-teal"></span>Brent crude (ao vivo)</div>
-        <button class="rbtn" id="btn-brent" onclick="fetchBrent()">
-          <span id="sp-brent" style="display:none;" class="spin"></span>
-          <span id="lbl-brent">↻</span>
-        </button>
-      </div>
-      <div id="brent-val" class="brent-loading">Carregando...</div>
-      <div id="brent-delta" class="delta nt"></div>
-      <div id="brent-sub" class="sub" style="margin-top:3px;"></div>
-      <div class="spark-wrap"><canvas id="sp3" height="48"></canvas></div>
+    <div class="mc">
+      <div class="mc-label">Defasagem PPI</div>
+      <div class="mc-val up">58%</div>
+      <div class="mc-sub">Pressão por novo reajuste</div>
     </div>
   </div>
 
-  <div class="row2">
-    <div class="card">
-      <div class="hdr2">
-        <div class="ct" style="margin-bottom:0;"><span class="dot d-red"></span>Últimas notícias — guerra &amp; petróleo</div>
-        <button class="rbtn" id="btn-news" onclick="fetchNews()">
-          <span id="sp-news" style="display:none;" class="spin"></span>
-          <span id="lbl-news">↻ Atualizar</span>
-        </button>
-      </div>
-      <div class="feed" id="feed-news">
-        <div class="shimmer" style="width:90%"></div>
-        <div class="shimmer" style="width:74%"></div>
-        <div class="shimmer" style="width:83%"></div>
-        <div class="shimmer" style="width:60%"></div>
-      </div>
+  <div class="card">
+    <div class="card-title"><span class="cdot d-amber"></span>Evolução diária — Diesel S10 Brasil (R$/L)</div>
+    <div class="legend">
+      <span class="leg-item"><span class="leg-sq" style="background:#ef9f27;"></span>Preço diário</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#e24b4a;"></span>Data de evento crítico</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#378add;"></span>Intervenção governo</span>
     </div>
+    <div class="chart-wrap">
+      <canvas id="chart1" role="img" aria-label="Evolução do preço do diesel S10 no Brasil de fevereiro a abril 2026">Preço evoluiu de R$5,64 em 27/fev para R$7,46 em 07/abr/2026, alta de 32,3%.</canvas>
+    </div>
+  </div>
 
-    <div class="card">
-      <div class="hdr2">
-        <div class="ct" style="margin-bottom:0;"><span class="dot d-amber"></span>Análise — impacto para transportadoras</div>
-        <button class="rbtn" id="btn-ana" onclick="fetchAnalysis()">
-          <span id="sp-ana" style="display:none;" class="spin"></span>
-          <span id="lbl-ana">↻ Analisar</span>
-        </button>
+  <div class="card">
+    <div class="card-title"><span class="cdot d-red"></span>Eventos que causaram as altas</div>
+    <div class="events-list">
+
+      <div class="ev">
+        <span class="ev-date">28/fev</span>
+        <div class="ev-dot-wrap"><div class="ev-dot" style="background:#e24b4a;"></div><div class="ev-line"></div></div>
+        <div>
+          <span class="ev-tag tag-war">Guerra</span>
+          <div class="ev-text">EUA e Israel iniciam ofensiva militar contra o Irã — choque geopolítico imediato no mercado global de petróleo.</div>
+          <div class="ev-impact">Diesel na bomba: R$ 5,64. Ameaça de bloqueio do Estreito de Ormuz — 20% do petróleo mundial passa por ali.</div>
+        </div>
       </div>
-      <div class="feed" id="feed-ana">
-        <div class="shimmer" style="width:95%"></div>
-        <div class="shimmer" style="width:70%"></div>
-        <div class="shimmer" style="width:82%"></div>
+
+      <div class="ev">
+        <span class="ev-date">08/mar</span>
+        <div class="ev-dot-wrap"><div class="ev-dot" style="background:#ef9f27;"></div><div class="ev-line"></div></div>
+        <div>
+          <span class="ev-tag tag-mkt">Mercado</span>
+          <div class="ev-text">Distribuidoras privadas repassam alta do Brent ao consumidor. ANP registra salto de 12% em uma semana: R$ 6,15 → R$ 6,89/L.</div>
+          <div class="ev-impact">Petrobras ainda sem reajuste na refinaria. Abismo entre preço interno e PPI se aprofunda.</div>
+        </div>
+      </div>
+
+      <div class="ev">
+        <span class="ev-date">12/mar</span>
+        <div class="ev-dot-wrap"><div class="ev-dot" style="background:#378add;"></div><div class="ev-line"></div></div>
+        <div>
+          <span class="ev-tag tag-gov">Governo</span>
+          <div class="ev-text">Lula anuncia zeragem de PIS/Cofins sobre o diesel — tentativa de conter a alta sem interferir no preço da Petrobras.</div>
+          <div class="ev-impact">Medida parcial. Negociação por subsídio de R$ 1,20/L com estados em andamento.</div>
+        </div>
+      </div>
+
+      <div class="ev">
+        <span class="ev-date">14/mar</span>
+        <div class="ev-dot-wrap"><div class="ev-dot" style="background:#e24b4a;"></div><div class="ev-line"></div></div>
+        <div>
+          <span class="ev-tag tag-petro">Petrobras</span>
+          <div class="ev-text">Petrobras reajusta diesel na refinaria em +R$ 0,38/L — refinaria vai a R$ 3,69/L. 10º reajuste desde mai/2023, 1º abaixo do PPI.</div>
+          <div class="ev-impact">Alta propaga à bomba nas semanas seguintes. Preço médio Brasil supera R$ 7,00/L pela primeira vez.</div>
+        </div>
+      </div>
+
+      <div class="ev">
+        <span class="ev-date">01/abr</span>
+        <div class="ev-dot-wrap"><div class="ev-dot" style="background:#ef9f27;"></div><div class="ev-line"></div></div>
+        <div>
+          <span class="ev-tag tag-mkt">Mercado</span>
+          <div class="ev-text">Petrobras anuncia estudo para autossuficiência em diesel em 5 anos — sinaliza pressão estrutural de longo prazo.</div>
+          <div class="ev-impact">Brasil importa ~30% do diesel consumido. Vulnerabilidade cambial e geopolítica permanece alta.</div>
+        </div>
+      </div>
+
+      <div class="ev">
+        <span class="ev-date">06/abr</span>
+        <div class="ev-dot-wrap"><div class="ev-dot" style="background:#e24b4a;"></div></div>
+        <div>
+          <span class="ev-tag tag-petro">Petrobras</span>
+          <div class="ev-text">Defasagem acumulada chega a 58% — diesel vendido R$ 2,52 abaixo do preço de importação. Sem reajuste há 83 dias na refinaria.</div>
+          <div class="ev-impact">Mercado precifica novo aumento iminente. Pressão máxima sobre transportadoras.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="cdot d-blue"></span>Impacto por estado — preço atual e variação desde 27/fev/2026</div>
+    <div class="regions-wrap">
+      <div class="state-region">
+        <div class="region-title">Sul</div>
+        <div class="state-row"><span class="state-uf">PR</span><span class="state-price">R$ 7,37</span><span class="state-var var-high">+31,8%</span></div>
+        <div class="state-row"><span class="state-uf">SC</span><span class="state-price">R$ 7,22</span><span class="state-var var-high">+31,3%</span></div>
+        <div class="state-row"><span class="state-uf">RS</span><span class="state-price">R$ 7,00</span><span class="state-var var-mid">+27,3%</span></div>
+      </div>
+      <div class="state-region">
+        <div class="region-title">Sudeste</div>
+        <div class="state-row"><span class="state-uf">SP</span><span class="state-price">R$ 7,51</span><span class="state-var var-high">+34,1%</span></div>
+        <div class="state-row"><span class="state-uf">MG</span><span class="state-price">R$ 7,48</span><span class="state-var var-high">+32,6%</span></div>
+        <div class="state-row"><span class="state-uf">RJ</span><span class="state-price">R$ 7,31</span><span class="state-var var-mid">+27,1%</span></div>
+        <div class="state-row"><span class="state-uf">ES</span><span class="state-price">R$ 7,35</span><span class="state-var var-mid">+25,9%</span></div>
+      </div>
+      <div class="state-region">
+        <div class="region-title">Centro-Oeste</div>
+        <div class="state-row"><span class="state-uf">MT</span><span class="state-price">R$ 7,48</span><span class="state-var var-mid">+29,0%</span></div>
+        <div class="state-row"><span class="state-uf">MS</span><span class="state-price">R$ 7,50</span><span class="state-var var-high">+33,5%</span></div>
+        <div class="state-row"><span class="state-uf">GO</span><span class="state-price">R$ 7,51</span><span class="state-var var-high">+32,5%</span></div>
+        <div class="state-row"><span class="state-uf">DF</span><span class="state-price">R$ 7,25</span><span class="state-var var-mid">+22,1%</span></div>
+      </div>
+      <div class="state-region">
+        <div class="region-title">Norte</div>
+        <div class="state-row"><span class="state-uf">AM</span><span class="state-price">R$ 7,52</span><span class="state-var var-mid">+17,7%</span></div>
+        <div class="state-row"><span class="state-uf">PA</span><span class="state-price">R$ 7,15</span><span class="state-var var-mid">+24,3%</span></div>
+        <div class="state-row"><span class="state-uf">RO</span><span class="state-price">R$ 7,50</span><span class="state-var var-mid">+26,7%</span></div>
+        <div class="state-row"><span class="state-uf">RR</span><span class="state-price">R$ 7,54</span><span class="state-var var-low">+16,0%</span></div>
+        <div class="state-row"><span class="state-uf">TO</span><span class="state-price">R$ 7,47</span><span class="state-var var-high">+33,2%</span></div>
+        <div class="state-row"><span class="state-uf">AC</span><span class="state-price">R$ 8,21</span><span class="state-var var-mid">+20,6%</span></div>
+      </div>
+      <div class="state-region">
+        <div class="region-title">Nordeste</div>
+        <div class="state-row"><span class="state-uf">MA</span><span class="state-price">R$ 7,50</span><span class="state-var var-high">+32,3%</span></div>
+        <div class="state-row"><span class="state-uf">PI</span><span class="state-price">R$ 7,70</span><span class="state-var var-high">+32,8%</span></div>
+        <div class="state-row"><span class="state-uf">CE</span><span class="state-price">R$ 7,25</span><span class="state-var var-mid">+24,8%</span></div>
+        <div class="state-row"><span class="state-uf">RN</span><span class="state-price">R$ 7,10</span><span class="state-var var-mid">+22,8%</span></div>
+        <div class="state-row"><span class="state-uf">PB</span><span class="state-price">R$ 7,08</span><span class="state-var var-mid">+25,1%</span></div>
+        <div class="state-row"><span class="state-uf">PE</span><span class="state-price">R$ 6,98</span><span class="state-var var-mid">+25,1%</span></div>
+        <div class="state-row"><span class="state-uf">AL</span><span class="state-price">R$ 7,27</span><span class="state-var var-mid">+21,0%</span></div>
+        <div class="state-row"><span class="state-uf">SE</span><span class="state-price">R$ 7,57</span><span class="state-var var-high">+30,7%</span></div>
+        <div class="state-row"><span class="state-uf">BA</span><span class="state-price">R$ 8,07</span><span class="state-var var-high">+43,1%</span></div>
       </div>
     </div>
   </div>
+
+  <div class="footer">Fontes: ANP · Mundo Logística · ABICOM · Petrobras · Agência Brasil — Dados referentes a 07-08/abr/2026</div>
+
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-const PROXY_URL = "https://lpljcfvhwwpgqeyincub.supabase.co/functions/v1/anthropic-proxy";
-
 setInterval(()=>{document.getElementById('clk').textContent=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'medium'});},1000);
 document.getElementById('clk').textContent=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'medium'});
 
-function spark(id,data,hex){
-  const c=document.getElementById(id);if(!c)return;
-  const dpr=window.devicePixelRatio||1;
-  const w=c.parentElement.clientWidth||200;
-  c.width=w*dpr;c.height=48*dpr;c.style.width=w+'px';c.style.height='48px';
-  const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
-  const mn=Math.min(...data)-.05,mx=Math.max(...data)+.05,rng=mx-mn;
-  const pts=data.map((v,i)=>({x:(i/(data.length-1))*w,y:42-((v-mn)/rng)*36}));
-  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
-  for(let i=1;i<pts.length;i++){const cp={x:(pts[i-1].x+pts[i].x)/2,y:pts[i-1].y};ctx.bezierCurveTo(cp.x,cp.y,cp.x,pts[i].y,pts[i].x,pts[i].y);}
-  ctx.strokeStyle=hex;ctx.lineWidth=2;ctx.stroke();
-  ctx.lineTo(pts[pts.length-1].x,48);ctx.lineTo(pts[0].x,48);ctx.closePath();
-  ctx.fillStyle=hex+'28';ctx.fill();
-  const lp=pts[pts.length-1];
-  ctx.beginPath();ctx.arc(lp.x,lp.y,3.5,0,Math.PI*2);ctx.fillStyle=hex;ctx.fill();
-}
-setTimeout(()=>{
-  spark('sp1',[5.89,5.97,6.05,6.15,6.19,6.28,6.31,6.38,6.41],'#ef9f27');
-  spark('sp2',[3.55,3.60,3.67,3.70,3.74,3.78,3.80,3.82,3.82],'#378add');
-},150);
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gridC=isDark?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.07)';
+const textC=isDark?'#b4b2a9':'#5f5e5a';
+const tooltipBg=isDark?'#252523':'#ffffff';
+const tooltipBorder=isDark?'rgba(255,255,255,0.12)':'rgba(0,0,0,0.12)';
 
-async function callClaude(system,user){
-  const r=await fetch(PROXY_URL,{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,tools:[{type:'web_search_20250305',name:'web_search'}],system,messages:[{role:'user',content:user}]})
-  });
-  const d=await r.json();
-  if(d.error)throw new Error(d.error.message);
-  return d.content.filter(b=>b.type==='text').map(b=>b.text).join('\n');
-}
+const labels=['27/02','28/02','01/03','02/03','03/03','04/03','05/03','08/03','09/03','10/03','11/03','12/03','13/03','14/03','15/03','16/03','17/03','18/03','19/03','20/03','21/03','22/03','23/03','24/03','25/03','26/03','28/03','29/03','30/03','31/03','01/04','02/04','03/04','04/04','05/04','06/04','07/04'];
+const values=[5.64,5.64,5.62,5.66,5.68,5.78,5.91,6.07,6.21,6.25,6.31,6.58,6.63,6.76,6.76,6.79,6.87,6.88,6.97,7.07,7.15,7.21,7.23,7.28,7.26,7.28,7.28,7.31,7.33,7.31,7.35,7.34,7.36,7.38,7.41,7.40,7.46];
 
-function setBtn(id,loading){
-  const btn=document.getElementById('btn-'+id);
-  const sp=document.getElementById('sp-'+id);
-  const lbl=document.getElementById('lbl-'+id);
-  if(loading){btn.classList.add('loading');sp.style.display='block';lbl.textContent=id==='brent'?'':' ...';}
-  else{btn.classList.remove('loading');sp.style.display='none';lbl.textContent=id==='brent'?'↻':'↻ Atualizar';}
-}
+const eventDates={'28/02':{label:'Guerra Irã — início da escalada',color:'#e24b4a'},'12/03':{label:'Governo zera PIS/Cofins',color:'#378add'},'14/03':{label:'Petrobras reajusta +R$0,38/L',color:'#e24b4a'},'06/04':{label:'Defasagem 58% — pressão máxima',color:'#e24b4a'}};
 
-async function fetchBrent(){
-  setBtn('brent',true);
-  document.getElementById('brent-val').textContent='Buscando...';
-  try{
-    const sys=`Sistema de monitoramento de commodities. Busque o preço atual do Brent Crude Oil.
-Responda SOMENTE JSON puro sem markdown:
-{"price":"XX.XX","delta":"▲ +X.XX (+X.X%) hoje","context":"1 frase de contexto sobre o movimento","series":[8 valores float do mais antigo ao atual terminando com o preço atual]}`;
-    const raw=await callClaude(sys,'Preço atual do petróleo Brent Crude hoje? Data: '+new Date().toLocaleDateString('pt-BR'));
-    const j=JSON.parse(raw.replace(/```json|```/g,'').trim());
-    document.getElementById('brent-val').innerHTML=`<span style="font-size:28px;font-weight:500;font-variant-numeric:tabular-nums;">$ ${parseFloat(j.price).toFixed(2)}</span>`;
-    const isUp=j.delta.includes('▲');
-    document.getElementById('brent-delta').className='delta '+(isUp?'up':'dn');
-    document.getElementById('brent-delta').textContent=j.delta;
-    document.getElementById('brent-sub').textContent=j.context;
-    if(j.series&&j.series.length>1)setTimeout(()=>spark('sp3',j.series.map(Number),'#1d9e75'),80);
-  }catch(e){document.getElementById('brent-val').textContent='Erro: '+e.message;}
-  setBtn('brent',false);
-}
+const bgColors=values.map((v,i)=>{
+  const ev=eventDates[labels[i]];
+  if(!ev)return'#ef9f27';
+  return ev.color;
+});
 
-async function fetchNews(){
-  setBtn('news',true);
-  const feed=document.getElementById('feed-news');
-  feed.innerHTML='<div class="shimmer" style="width:90%"></div><div class="shimmer" style="width:74%"></div><div class="shimmer" style="width:83%"></div><div class="shimmer" style="width:60%"></div>';
-  try{
-    const sys=`Analista de inteligência geopolítica e energética. Busque notícias REAIS atuais.
-Responda SOMENTE JSON puro sem markdown:
-{"items":[{"time":"há Xh","severity":"critical|warning|info","text":"resumo em 1-2 frases"},...]}
-Exatamente 5 itens reais. Foco: guerra Rússia-Ucrânia, conflitos Oriente Médio, OPEP+, Brent, diesel Brasil, Petrobras.`;
-    const raw=await callClaude(sys,'Busque as 5 notícias mais recentes sobre petróleo, guerra e combustíveis. Data: '+new Date().toLocaleDateString('pt-BR'));
-    const j=JSON.parse(raw.replace(/```json|```/g,'').trim());
-    feed.innerHTML='';
-    j.items.forEach(it=>{const d=document.createElement('div');d.className='ni '+it.severity;d.innerHTML=`<div class="nt2">${it.time}</div><div class="nb">${it.text}</div>`;feed.appendChild(d);});
-  }catch(e){feed.innerHTML='<div class="ni warning"><div class="nt2">erro</div><div class="nb">'+e.message+'</div></div>';}
-  setBtn('news',false);
-  document.getElementById('lbl-news').textContent='↻ Atualizar';
-}
-
-async function fetchAnalysis(){
-  setBtn('ana',true);
-  const feed=document.getElementById('feed-ana');
-  feed.innerHTML='<div class="shimmer" style="width:95%"></div><div class="shimmer" style="width:70%"></div><div class="shimmer" style="width:82%"></div>';
-  try{
-    const sys=`Analista sênior de custos para transportadoras brasileiras.
-Responda SOMENTE JSON puro sem markdown:
-{"items":[{"time":"tema curto","severity":"critical|warning|info","text":"análise em 1-2 frases"},...]}
-Exatamente 4 itens: risco reajuste Petrobras, impacto no frete, câmbio USD/BRL, custo operacional próximas semanas.`;
-    const raw=await callClaude(sys,'Impacto do cenário atual (Brent, guerra, câmbio) para transportadoras brasileiras? Data: '+new Date().toLocaleDateString('pt-BR'));
-    const j=JSON.parse(raw.replace(/```json|```/g,'').trim());
-    feed.innerHTML='';
-    j.items.forEach(it=>{const d=document.createElement('div');d.className='ni '+it.severity;d.innerHTML=`<div class="nt2">${it.time}</div><div class="nb">${it.text}</div>`;feed.appendChild(d);});
-  }catch(e){feed.innerHTML='<div class="ni warning"><div class="nt2">erro</div><div class="nb">'+e.message+'</div></div>';}
-  setBtn('ana',false);
-  document.getElementById('lbl-ana').textContent='↻ Analisar';
-}
-
-fetchBrent();fetchNews();fetchAnalysis();
-setInterval(fetchBrent,5*60*1000);
+new Chart(document.getElementById('chart1').getContext('2d'),{
+  type:'bar',
+  data:{labels,datasets:[{data:values,backgroundColor:bgColors,borderRadius:3,borderSkipped:false}]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        backgroundColor:tooltipBg,borderColor:tooltipBorder,borderWidth:1,
+        titleColor:textC,bodyColor:isDark?'#f0efe8':'#1a1a18',padding:10,
+        callbacks:{
+          title:(items)=>{const lbl=items[0].label;const ev=eventDates[lbl];return ev?`${lbl}  ★  ${ev.label}`:lbl;},
+          label:(item)=>` R$ ${item.raw.toFixed(2)}/L`
+        }
+      }
+    },
+    scales:{
+      x:{
+        grid:{display:false},
+        ticks:{
+          color:(ctx)=>eventDates[labels[ctx.index]]?eventDates[labels[ctx.index]].color:textC,
+          font:(ctx)=>eventDates[labels[ctx.index]]?{size:10,weight:'bold'}:{size:9},
+          maxRotation:45,autoSkip:true,maxTicksLimit:22
+        }
+      },
+      y:{
+        min:5.2,max:8.2,
+        grid:{color:gridC},
+        ticks:{color:textC,font:{size:11},callback:v=>'R$ '+v.toFixed(2)}
+      }
+    }
+  }
+});
 </script>
 </body>
 </html>
