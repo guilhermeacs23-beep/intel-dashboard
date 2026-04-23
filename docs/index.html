@@ -44,11 +44,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .card{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--r12);padding:1rem;margin-bottom:12px;}
 .card-title{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);margin-bottom:.85rem;display:flex;align-items:center;gap:6px;}
 .cdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
-.d-amber{background:#ef9f27;}.d-red{background:#e24b4a;}.d-blue{background:#378add;}
-.chart-wrap{position:relative;width:100%;height:300px;}
-.legend{display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap;}
+.d-amber{background:#ef9f27;}.d-red{background:#e24b4a;}.d-blue{background:#378add;}.d-teal{background:#378add;}
+.chart-wrap{position:relative;width:100%;}
+.divider{border:none;border-top:.5px solid var(--bd);margin:1rem 0;}
+.legend{display:flex;gap:16px;margin-bottom:8px;flex-wrap:wrap;}
 .leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx2);}
 .leg-sq{width:10px;height:10px;border-radius:2px;}
+.brent-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px;}
+.bm{background:var(--bg2);border-radius:var(--r8);padding:.65rem .85rem;}
+.bm-label{font-size:10px;color:var(--tx2);margin-bottom:3px;}
+.bm-val{font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;}
 .events-list{display:flex;flex-direction:column;gap:10px;}
 .ev{display:flex;gap:10px;align-items:flex-start;}
 .ev-date{font-size:11px;font-weight:600;color:var(--tx2);white-space:nowrap;padding-top:2px;min-width:52px;}
@@ -72,8 +77,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .state-var{font-size:11px;font-weight:600;}
 .var-high{color:#e24b4a;}.var-mid{color:#ef9f27;}.var-low{color:#639922;}
 .footer{text-align:center;font-size:11px;color:var(--tx2);padding-top:8px;border-top:.5px solid var(--bd);}
-@media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.regions-wrap{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:500px){.metrics{grid-template-columns:1fr 1fr;}.regions-wrap{grid-template-columns:1fr 1fr;}}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.regions-wrap{grid-template-columns:repeat(2,minmax(0,1fr));}.brent-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:500px){.metrics{grid-template-columns:1fr 1fr;}.regions-wrap{grid-template-columns:1fr 1fr;}.brent-metrics{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
 <body>
@@ -122,8 +127,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <span class="leg-item"><span class="leg-sq" style="background:#e24b4a;"></span>Evento crítico</span>
       <span class="leg-item"><span class="leg-sq" style="background:#378add;"></span>Intervenção governo</span>
     </div>
-    <div class="chart-wrap">
-      <canvas id="chart1" role="img" aria-label="Evolução do preço do diesel S10 no Brasil de fev a abr 2026">Preço evoluiu de R$5,64 em 27/fev para R$7,71 em 14/abr/2026.</canvas>
+    <div class="chart-wrap" style="height:200px;">
+      <canvas id="chart-diesel" role="img" aria-label="Evolução do preço do diesel S10 no Brasil de fev a abr 2026">Preço evoluiu de R$5,64 em 27/fev para R$7,71 em 14/abr/2026.</canvas>
+    </div>
+
+    <hr class="divider">
+
+    <div class="card-title" style="margin-bottom:.75rem;"><span class="cdot d-teal"></span>Petróleo Brent — Futuros (US$/barril)</div>
+    <div class="brent-metrics">
+      <div class="bm"><div class="bm-label">Preço atual</div><div class="bm-val">US$ 105,53</div></div>
+      <div class="bm"><div class="bm-label">Variação dia</div><div class="bm-val up">+3,55%</div></div>
+      <div class="bm"><div class="bm-label">Variação 1 mês</div><div class="bm-val up">+60,51%</div></div>
+      <div class="bm"><div class="bm-label">Variação 1 ano</div><div class="bm-val up">+52,93%</div></div>
+    </div>
+    <div class="chart-wrap" style="height:160px;">
+      <canvas id="chart-brent" role="img" aria-label="Evolução do Brent de out/2025 a abr/2026">Brent subiu de ~US$68 em out/2025 para US$105,53 em abr/2026.</canvas>
     </div>
   </div>
 
@@ -147,7 +165,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         <div>
           <span class="ev-tag tag-mkt">Mercado</span>
           <div class="ev-text">Distribuidoras privadas e refinaria Acelen (Mataripe/BA) repassam alta do Brent. ANP registra salto de 12% em uma semana: R$ 6,15 → R$ 6,89/L.</div>
-          <div class="ev-impact">Petrobras ainda sem reajuste. Defasagem atinge 74% no pico. Abismo entre preço interno e PPI.</div>
+          <div class="ev-impact">Petrobras ainda sem reajuste. Defasagem atinge 74% no pico.</div>
         </div>
       </div>
 
@@ -167,7 +185,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         <div>
           <span class="ev-tag tag-petro">Petrobras</span>
           <div class="ev-text">Petrobras reajusta +R$ 0,38/L na refinaria (+11,6%) — diesel A vai a R$ 3,69/L. 10º reajuste desde mai/2023. Primeiro abaixo do PPI da história recente.</div>
-          <div class="ev-impact">Alta propaga à bomba nas semanas seguintes. Brasil ultrapassa R$ 7,00/L pela primeira vez. Defasagem permanece em ~70%.</div>
+          <div class="ev-impact">Brasil ultrapassa R$ 7,00/L pela primeira vez. Defasagem permanece em ~70%.</div>
         </div>
       </div>
 
@@ -176,8 +194,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         <div class="ev-dot-wrap"><div class="ev-dot" style="background:#378add;"></div><div class="ev-line"></div></div>
         <div>
           <span class="ev-tag tag-gov">Governo</span>
-          <div class="ev-text">Petrobras responde à CVM e nega defasagem relevante — afirma que política de reajustes "não segue periodicidade definida". Lula pressiona para não repassar altas em ano eleitoral.</div>
-          <div class="ev-impact">CEO Magda Chambriard descarta novos reajustes antes de outubro. Mercado precifica risco de desabastecimento.</div>
+          <div class="ev-text">Petrobras responde à CVM e nega defasagem relevante. Lula pressiona para não repassar altas em ano eleitoral.</div>
+          <div class="ev-impact">CEO Magda Chambriard descarta novos reajustes antes de outubro. Risco de desabastecimento cresce.</div>
         </div>
       </div>
 
@@ -186,8 +204,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         <div class="ev-dot-wrap"><div class="ev-dot" style="background:#e24b4a;"></div></div>
         <div>
           <span class="ev-tag tag-mkt">Mercado</span><span class="new-badge">NOVO</span>
-          <div class="ev-text">Defasagem consolidada em 70% — R$ 2,52/L abaixo do PPI. Subsidiar integralmente custaria R$ 3–4 bi/mês. Analistas preveem reajuste de R$ 1,50–2,50/L inevitável pós-eleições de outubro.</div>
-          <div class="ev-impact">Dívida bruta em 96% do PIB. Moody's monitora. Risco de desabastecimento nas regiões que dependem de diesel importado (25–30% da demanda nacional).</div>
+          <div class="ev-text">Defasagem consolidada em 70% — R$ 2,52/L abaixo do PPI. Subsidiar integralmente custaria R$ 3–4 bi/mês. Analistas preveem reajuste de R$ 1,50–2,50/L inevitável pós-eleições.</div>
+          <div class="ev-impact">Dívida bruta em 96% do PIB. Moody's monitora. Risco de desabastecimento nas regiões dependentes de diesel importado (25–30% da demanda nacional).</div>
         </div>
       </div>
 
@@ -241,7 +259,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     </div>
   </div>
 
-  <div class="footer">Fontes: ANP · Mundo Logística · ABICOM · Edenred Ticket Log · Petrobras · Agência Brasil — Atualizado: 23/abr/2026</div>
+  <div class="footer">Fontes: ANP · Mundo Logística · ABICOM · Edenred Ticket Log · Petrobras · Investing.com — Atualizado: 23/abr/2026</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -255,63 +273,64 @@ const textC=isDark?'#b4b2a9':'#5f5e5a';
 const tooltipBg=isDark?'#252523':'#ffffff';
 const tooltipBorder=isDark?'rgba(255,255,255,0.12)':'rgba(0,0,0,0.12)';
 
-const labels=[
-  '27/02','28/02','01/03','02/03','03/03','04/03','05/03','08/03',
-  '09/03','10/03','11/03','12/03','13/03','14/03','15/03','16/03',
-  '17/03','18/03','19/03','20/03','21/03','22/03','23/03','24/03',
-  '25/03','26/03','28/03','29/03','30/03','31/03','01/04','02/04',
-  '03/04','04/04','05/04','06/04','07/04','08/04','09/04','10/04',
-  '11/04','14/04','17/04','20/04','23/04'
-];
-const values=[
-  5.64,5.64,5.62,5.66,5.68,5.78,5.91,6.07,
-  6.21,6.25,6.31,6.58,6.63,6.76,6.76,6.79,
-  6.87,6.88,6.97,7.07,7.15,7.21,7.23,7.28,
-  7.26,7.28,7.28,7.31,7.33,7.31,7.38,7.41,
-  7.43,7.45,7.46,7.46,7.46,7.50,7.54,7.57,
-  7.60,7.71,7.72,7.71,7.71
-];
+// --- DIESEL ---
+const dLabels=['27/02','28/02','01/03','02/03','03/03','04/03','05/03','08/03','09/03','10/03','11/03','12/03','13/03','14/03','15/03','16/03','17/03','18/03','19/03','20/03','21/03','22/03','23/03','24/03','25/03','26/03','28/03','29/03','30/03','31/03','01/04','02/04','03/04','04/04','05/04','06/04','07/04','08/04','09/04','10/04','11/04','14/04','17/04','20/04','23/04'];
+const dValues=[5.64,5.64,5.62,5.66,5.68,5.78,5.91,6.07,6.21,6.25,6.31,6.58,6.63,6.76,6.76,6.79,6.87,6.88,6.97,7.07,7.15,7.21,7.23,7.28,7.26,7.28,7.28,7.31,7.33,7.31,7.38,7.41,7.43,7.45,7.46,7.46,7.46,7.50,7.54,7.57,7.60,7.71,7.72,7.71,7.71];
+const dEvents={'28/02':{label:'Guerra Irã',color:'#e24b4a'},'12/03':{label:'MP 1.340',color:'#378add'},'14/03':{label:'Petrobras +R$0,38',color:'#e24b4a'},'03/04':{label:'Petrobras nega CVM',color:'#378add'},'20/04':{label:'Defasagem 70%',color:'#e24b4a'}};
+const dBg=dValues.map((v,i)=>dEvents[dLabels[i]]?dEvents[dLabels[i]].color:'#ef9f27');
 
-const eventDates={
-  '28/02':{label:'Guerra Irã — início da escalada',color:'#e24b4a'},
-  '12/03':{label:'MP 1.340 — Governo zera PIS/Cofins',color:'#378add'},
-  '14/03':{label:'Petrobras +R$0,38/L na refinaria',color:'#e24b4a'},
-  '03/04':{label:'Petrobras nega defasagem à CVM',color:'#378add'},
-  '20/04':{label:'Defasagem 70% — risco desabastecimento',color:'#e24b4a'},
-};
-
-const bgColors=values.map((v,i)=>eventDates[labels[i]]?eventDates[labels[i]].color:'#ef9f27');
-
-new Chart(document.getElementById('chart1').getContext('2d'),{
+new Chart(document.getElementById('chart-diesel').getContext('2d'),{
   type:'bar',
-  data:{labels,datasets:[{data:values,backgroundColor:bgColors,borderRadius:3,borderSkipped:false}]},
+  data:{labels:dLabels,datasets:[{data:dValues,backgroundColor:dBg,borderRadius:2,borderSkipped:false}]},
   options:{
     responsive:true,maintainAspectRatio:false,
-    plugins:{
-      legend:{display:false},
-      tooltip:{
-        backgroundColor:tooltipBg,borderColor:tooltipBorder,borderWidth:1,
-        titleColor:textC,bodyColor:isDark?'#f0efe8':'#1a1a18',padding:10,
-        callbacks:{
-          title:(items)=>{const lbl=items[0].label;const ev=eventDates[lbl];return ev?`${lbl}  ★  ${ev.label}`:lbl;},
-          label:(item)=>` R$ ${Number(item.raw).toFixed(2)}/L`
-        }
-      }
-    },
+    plugins:{legend:{display:false},tooltip:{backgroundColor:tooltipBg,borderColor:tooltipBorder,borderWidth:1,titleColor:textC,bodyColor:isDark?'#f0efe8':'#1a1a18',padding:8,callbacks:{title:(i)=>{const l=i[0].label;const e=dEvents[l];return e?`${l} ★ ${e.label}`:l;},label:(i)=>` R$ ${Number(i.raw).toFixed(2)}/L`}}},
     scales:{
-      x:{
-        grid:{display:false},
-        ticks:{
-          color:(ctx)=>eventDates[labels[ctx.index]]?eventDates[labels[ctx.index]].color:textC,
-          font:(ctx)=>eventDates[labels[ctx.index]]?{size:10,weight:'bold'}:{size:9},
-          maxRotation:45,autoSkip:true,maxTicksLimit:26
-        }
-      },
-      y:{
-        min:5.2,max:8.4,
-        grid:{color:gridC},
-        ticks:{color:textC,font:{size:11},callback:v=>'R$ '+Number(v).toFixed(2)}
-      }
+      x:{grid:{display:false},ticks:{color:(c)=>dEvents[dLabels[c.index]]?dEvents[dLabels[c.index]].color:textC,font:(c)=>dEvents[dLabels[c.index]]?{size:9,weight:'bold'}:{size:8},maxRotation:45,autoSkip:true,maxTicksLimit:24}},
+      y:{min:5.2,max:8.4,grid:{color:gridC},ticks:{color:textC,font:{size:10},callback:v=>'R$ '+Number(v).toFixed(2)}}
+    }
+  }
+});
+
+// --- BRENT ---
+const bLabels=[
+  '01/fev','03/fev','04/fev','05/fev','06/fev','07/fev',
+  '10/fev','11/fev','12/fev','13/fev','14/fev',
+  '17/fev','18/fev','19/fev','20/fev','21/fev',
+  '24/fev','25/fev','26/fev','27/fev','28/fev',
+  '03/mar','04/mar','05/mar','06/mar','07/mar',
+  '10/mar','11/mar','12/mar','13/mar','14/mar',
+  '17/mar','18/mar','19/mar','20/mar','21/mar',
+  '24/mar','25/mar','26/mar','27/mar','28/mar',
+  '31/mar','01/abr','02/abr','03/abr','04/abr',
+  '07/abr','08/abr','09/abr','10/abr','11/abr',
+  '14/abr','15/abr','16/abr','17/abr',
+  '22/abr','23/abr'
+];
+const bValues=[
+  71,71,70,68,69,70,
+  68,67,66,67,68,
+  68,69,70,70,72,
+  72,72,73,73,75,
+  76,80,87,91,96,
+  99,89,88,94,97,
+  106,108,106,113,116,
+  118,115,111,106,108,
+  106,105,104,106,107,
+  100,97,96,96,97,
+  96,95,91,90,
+  101,105
+];
+
+new Chart(document.getElementById('chart-brent').getContext('2d'),{
+  type:'line',
+  data:{labels:bLabels,datasets:[{data:bValues,borderColor:'#378add',backgroundColor:'rgba(55,138,221,0.18)',borderWidth:1.5,pointRadius:3,pointHoverRadius:5,pointBorderWidth:0,tension:0,fill:true}]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{backgroundColor:tooltipBg,borderColor:tooltipBorder,borderWidth:1,titleColor:textC,bodyColor:isDark?'#f0efe8':'#1a1a18',padding:8,callbacks:{title:(i)=>`Brent — ${i[0].label}`,label:(i)=>` US$ ${Number(i.raw).toFixed(2)}/barril`}}},
+    scales:{
+      x:{grid:{display:false},ticks:{color:textC,font:{size:8},maxRotation:45,autoSkip:true,maxTicksLimit:30}},
+      y:{min:60,max:130,grid:{color:gridC},border:{dash:[3,3]},ticks:{color:textC,font:{size:10},stepSize:10,callback:v=>'$'+Number(v).toFixed(0)}}
     }
   }
 });
