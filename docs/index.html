@@ -94,29 +94,29 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
   <div class="alert-bar">
     <div class="alert-dot"></div>
-    <strong>Alerta:</strong>&nbsp;Guerra Irã entra na 9ª semana — AIE descreve como o maior choque de oferta de energia já registrado. Estreito de Ormuz efetivamente fechado. Trump suspendeu negociações. Diesel mostra leve acomodação (R$ 7,62→7,55) mas risco de novo choque permanece alto.
+    <strong>Alerta:</strong>&nbsp;EUA e Irã próximos de acordo — Brent despencou para US$ 99,80 em 06/mai (–10% em 1 dia). Diesel S10 recua para R$ 7,07 em 03/mai. Estreito de Ormuz ainda fechado. Irã analisa proposta via Paquistão — acordo formal não firmado. Ruptura pode elevar Brent a US$ 120+ novamente.
   </div>
 
   <div class="metrics">
     <div class="mc">
       <div class="mc-label">Preço médio atual</div>
-      <div class="mc-val">R$ 7,62</div>
-      <div class="mc-sub">Diesel S10 — semana 19-25/abr (ANP)</div>
+      <div class="mc-val">R$ 7,07</div>
+      <div class="mc-sub">Diesel S10 — 03/mai/2026 (IPC.MLog)</div>
     </div>
     <div class="mc">
       <div class="mc-label">Variação acumulada</div>
-      <div class="mc-val up">+R$ 1,98</div>
-      <div class="mc-sub">+35,1% desde 27/fev/2026</div>
+      <div class="mc-val up">+R$ 1,43</div>
+      <div class="mc-sub">+25,4% desde 27/fev/2026</div>
     </div>
     <div class="mc">
       <div class="mc-label">Petrobras refinaria</div>
       <div class="mc-val">R$ 3,69</div>
-      <div class="mc-sub">Sem reajuste desde 14/mar (73 dias)</div>
+      <div class="mc-sub">Sem reajuste desde 14/mar (84 dias)</div>
     </div>
     <div class="mc">
       <div class="mc-label">Defasagem PPI</div>
-      <div class="mc-val up">70%</div>
-      <div class="mc-sub">R$ 2,52/L abaixo do mercado</div>
+      <div class="mc-val up">~62%</div>
+      <div class="mc-sub">Recuou do pico de 70% com queda do Brent</div>
     </div>
   </div>
 
@@ -126,22 +126,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <span class="leg-item"><span class="leg-sq" style="background:#ef9f27;"></span>Preço diário</span>
       <span class="leg-item"><span class="leg-sq" style="background:#e24b4a;"></span>Evento crítico</span>
       <span class="leg-item"><span class="leg-sq" style="background:#378add;"></span>Intervenção governo</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#639922;"></span>Queda / Negociação</span>
     </div>
     <div class="chart-wrap" style="height:200px;">
-      <canvas id="chart-diesel" role="img" aria-label="Evolução do preço do diesel S10 no Brasil de fev a abr 2026">Preço evoluiu de R$5,64 em 27/fev para R$7,71 em 14/abr/2026.</canvas>
+      <canvas id="chart-diesel" role="img" aria-label="Evolução do preço do diesel S10 no Brasil de fev a mai 2026">Preço evoluiu de R$5,64 em 27/fev para pico de R$7,71 em 14/abr, recuando a R$7,07 em 03/mai/2026.</canvas>
     </div>
 
     <hr class="divider">
 
     <div class="card-title" style="margin-bottom:.75rem;"><span class="cdot d-teal"></span>Petróleo Brent — Futuros (US$/barril)</div>
     <div class="brent-metrics">
-      <div class="bm"><div class="bm-label">Preço atual</div><div class="bm-val">US$ 108,11</div></div>
-      <div class="bm"><div class="bm-label">Variação dia</div><div class="bm-val up">+2,64%</div></div>
-      <div class="bm"><div class="bm-label">Variação 1 mês</div><div class="bm-val up">+66,86%</div></div>
-      <div class="bm"><div class="bm-label">Variação 1 ano</div><div class="bm-val up">+66,86%</div></div>
+      <div class="bm"><div class="bm-label">Preço atual</div><div class="bm-val">US$ 101,96</div></div>
+      <div class="bm"><div class="bm-label">Variação dia</div><div class="bm-val dn">+0,68%</div></div>
+      <div class="bm"><div class="bm-label">Pico recente (52s)</div><div class="bm-val up">US$ 126,41</div></div>
+      <div class="bm"><div class="bm-label">Variação 1 ano</div><div class="bm-val up">+62,26%</div></div>
     </div>
     <div class="chart-wrap" style="height:160px;">
-      <canvas id="chart-brent" role="img" aria-label="Evolução do Brent de out/2025 a abr/2026">Brent subiu de ~US$68 em out/2025 para US$105,53 em abr/2026.</canvas>
+      <canvas id="chart-brent" role="img" aria-label="Evolução do Brent de fev a mai/2026">Brent subiu de ~US$68 em fev/2026 para pico de US$126 em abr, recuando para US$102 em 07/mai/2026.</canvas>
     </div>
   </div>
 
@@ -200,22 +201,42 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       </div>
 
       <div class="ev">
-        <span class="ev-date">20/abr</span>
+        <span class="ev-date">14/abr</span>
         <div class="ev-dot-wrap"><div class="ev-dot" style="background:#e24b4a;"></div><div class="ev-line"></div></div>
         <div>
-          <span class="ev-tag tag-mkt">Mercado</span>
-          <div class="ev-text">Defasagem consolidada em 70% — R$ 2,52/L abaixo do PPI. Subsidiar integralmente custaria R$ 3–4 bi/mês. Analistas preveem reajuste de R$ 1,50–2,50/L inevitável pós-eleições.</div>
-          <div class="ev-impact">Dívida bruta em 96% do PIB. Moody's monitora. Risco de desabastecimento nas regiões dependentes de diesel importado (25–30% da demanda nacional).</div>
+          <span class="ev-tag tag-war">Guerra</span>
+          <div class="ev-text">Pico do diesel S10: R$ 7,71/L. Brent próximo a US$ 126 — máxima desde mar/2022. Estreito de Ormuz efetivamente fechado. AIE declara maior choque de oferta de energia já registrado.</div>
+          <div class="ev-impact">Defasagem consolidada em 70% — R$ 2,52/L abaixo do PPI. Subsidiar integralmente custaria R$ 3–4 bi/mês. Analistas preveem reajuste de R$ 1,50–2,50/L inevitável pós-eleições.</div>
         </div>
       </div>
 
       <div class="ev">
-        <span class="ev-date">27/abr</span>
-        <div class="ev-dot-wrap"><div class="ev-dot" style="background:#e24b4a;"></div></div>
+        <span class="ev-date">Abr/2026</span>
+        <div class="ev-dot-wrap"><div class="ev-dot" style="background:#ef9f27;"></div><div class="ev-line"></div></div>
+        <div>
+          <span class="ev-tag tag-mkt">Mercado</span>
+          <div class="ev-text">Diesel S10 sobe 7,18% em abril vs março — maior alta entre combustíveis. Nordeste lidera com +8,65% (S10 a R$ 7,79). Norte registra maior preço médio: R$ 7,93. Bahia maior alta percentual: +10,46% (S10 a R$ 8,24).</div>
+          <div class="ev-impact">Fonte: IPTL/Edenred Ticket Log — 21.000 postos credenciados. Dívida bruta em 96% do PIB. Moody's monitora.</div>
+        </div>
+      </div>
+
+      <div class="ev">
+        <span class="ev-date">06/mai</span>
+        <div class="ev-dot-wrap"><div class="ev-dot" style="background:#639922;"></div><div class="ev-line"></div></div>
+        <div>
+          <span class="ev-tag tag-war">Guerra</span>
+          <div class="ev-text">EUA enviam memorando de 1 página ao Irã via Paquistão propondo cessar-fogo e reabertura gradual do Estreito de Ormuz. Trump pausa "Projeto Freedom" (escolta naval). Brent despenca –10% para US$ 99,80 em um único dia.</div>
+          <div class="ev-impact">Emirados Árabes anunciam saída da OPEP em junho. Diesel recuou para R$ 7,07 em 03/mai. ~23.000 marinheiros presos no Golfo Pérsico.</div>
+        </div>
+      </div>
+
+      <div class="ev">
+        <span class="ev-date">07/mai</span>
+        <div class="ev-dot-wrap"><div class="ev-dot" style="background:#639922;"></div></div>
         <div>
           <span class="ev-tag tag-war">Guerra</span><span class="new-badge">HOJE</span>
-          <div class="ev-text">Guerra Irã entra na 9ª semana — AIE declara o maior choque de oferta de energia já registrado. Estreito de Ormuz efetivamente fechado. Trump suspende negociações. Irã propõe cessar-fogo via Paquistão. Brent sobe para US$ 108,11 (+2,64% no dia).</div>
-          <div class="ev-impact">Diesel mostra leve acomodação (R$ 7,62 → R$ 7,55) mas risco de novo choque permanece alto caso negociações colapso totalmente. ANP publica hoje dados da semana 19-25/abr.</div>
+          <div class="ev-text">Brent se estabiliza em US$ 101,96 (+0,68%). Irã analisa proposta — resposta esperada em dias via mediadores paquistaneses. Trump avisa que retomará bombardeios se proposta for rejeitada.</div>
+          <div class="ev-impact">Cenário base: diesel em R$ 7,00–7,10 enquanto negociações avançam. Risco: ruptura das negociações pode elevar Brent a US$ 120+ novamente.</div>
         </div>
       </div>
 
@@ -227,49 +248,49 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div class="regions-wrap">
       <div>
         <div class="region-title">Sul</div>
-        <div class="state-row"><span class="state-uf">PR</span><span class="state-price">R$ 7,37</span><span class="state-var var-high">+31,8%</span></div>
-        <div class="state-row"><span class="state-uf">SC</span><span class="state-price">R$ 7,22</span><span class="state-var var-high">+31,3%</span></div>
-        <div class="state-row"><span class="state-uf">RS</span><span class="state-price">R$ 7,00</span><span class="state-var var-mid">+27,3%</span></div>
+        <div class="state-row"><span class="state-uf">PR</span><span class="state-price">R$ 6,83</span><span class="state-var var-mid">+21,1%</span></div>
+        <div class="state-row"><span class="state-uf">SC</span><span class="state-price">R$ 6,83</span><span class="state-var var-mid">+24,5%</span></div>
+        <div class="state-row"><span class="state-uf">RS</span><span class="state-price">R$ 6,69</span><span class="state-var var-mid">+18,6%</span></div>
       </div>
       <div>
         <div class="region-title">Sudeste</div>
-        <div class="state-row"><span class="state-uf">SP</span><span class="state-price">R$ 7,51</span><span class="state-var var-high">+34,1%</span></div>
-        <div class="state-row"><span class="state-uf">MG</span><span class="state-price">R$ 7,48</span><span class="state-var var-high">+32,6%</span></div>
-        <div class="state-row"><span class="state-uf">RJ</span><span class="state-price">R$ 7,31</span><span class="state-var var-mid">+27,1%</span></div>
-        <div class="state-row"><span class="state-uf">ES</span><span class="state-price">R$ 7,35</span><span class="state-var var-mid">+25,9%</span></div>
+        <div class="state-row"><span class="state-uf">SP</span><span class="state-price">R$ 7,10</span><span class="state-var var-high">+25,9%</span></div>
+        <div class="state-row"><span class="state-uf">MG</span><span class="state-price">R$ 7,05</span><span class="state-var var-mid">+24,8%</span></div>
+        <div class="state-row"><span class="state-uf">RJ</span><span class="state-price">R$ 6,92</span><span class="state-var var-mid">+20,6%</span></div>
+        <div class="state-row"><span class="state-uf">ES</span><span class="state-price">R$ 6,95</span><span class="state-var var-mid">+18,5%</span></div>
       </div>
       <div>
         <div class="region-title">Centro-Oeste</div>
-        <div class="state-row"><span class="state-uf">MT</span><span class="state-price">R$ 7,48</span><span class="state-var var-mid">+29,0%</span></div>
-        <div class="state-row"><span class="state-uf">MS</span><span class="state-price">R$ 7,50</span><span class="state-var var-high">+33,5%</span></div>
-        <div class="state-row"><span class="state-uf">GO</span><span class="state-price">R$ 7,51</span><span class="state-var var-high">+32,5%</span></div>
-        <div class="state-row"><span class="state-uf">DF</span><span class="state-price">R$ 7,25</span><span class="state-var var-mid">+22,1%</span></div>
+        <div class="state-row"><span class="state-uf">MT</span><span class="state-price">R$ 7,08</span><span class="state-var var-mid">+22,4%</span></div>
+        <div class="state-row"><span class="state-uf">MS</span><span class="state-price">R$ 7,09</span><span class="state-var var-high">+25,8%</span></div>
+        <div class="state-row"><span class="state-uf">GO</span><span class="state-price">R$ 7,10</span><span class="state-var var-high">+25,2%</span></div>
+        <div class="state-row"><span class="state-uf">DF</span><span class="state-price">R$ 6,87</span><span class="state-var var-low">+16,0%</span></div>
       </div>
       <div>
         <div class="region-title">Norte</div>
-        <div class="state-row"><span class="state-uf">AM</span><span class="state-price">R$ 7,52</span><span class="state-var var-mid">+17,7%</span></div>
-        <div class="state-row"><span class="state-uf">PA</span><span class="state-price">R$ 7,15</span><span class="state-var var-mid">+24,3%</span></div>
-        <div class="state-row"><span class="state-uf">RO</span><span class="state-price">R$ 7,50</span><span class="state-var var-mid">+26,7%</span></div>
-        <div class="state-row"><span class="state-uf">RR</span><span class="state-price">R$ 7,54</span><span class="state-var var-low">+16,0%</span></div>
-        <div class="state-row"><span class="state-uf">TO</span><span class="state-price">R$ 7,47</span><span class="state-var var-high">+33,2%</span></div>
-        <div class="state-row"><span class="state-uf">AC</span><span class="state-price">R$ 8,21</span><span class="state-var var-mid">+20,6%</span></div>
+        <div class="state-row"><span class="state-uf">AM</span><span class="state-price">R$ 7,12</span><span class="state-var var-low">+11,3%</span></div>
+        <div class="state-row"><span class="state-uf">PA</span><span class="state-price">R$ 6,78</span><span class="state-var var-mid">+17,6%</span></div>
+        <div class="state-row"><span class="state-uf">RO</span><span class="state-price">R$ 7,10</span><span class="state-var var-mid">+19,5%</span></div>
+        <div class="state-row"><span class="state-uf">RR</span><span class="state-price">R$ 7,11</span><span class="state-var var-low">+9,8%</span></div>
+        <div class="state-row"><span class="state-uf">TO</span><span class="state-price">R$ 7,06</span><span class="state-var var-high">+25,6%</span></div>
+        <div class="state-row"><span class="state-uf">AC</span><span class="state-price">R$ 7,74</span><span class="state-var var-low">+13,5%</span></div>
       </div>
       <div>
         <div class="region-title">Nordeste</div>
-        <div class="state-row"><span class="state-uf">MA</span><span class="state-price">R$ 7,50</span><span class="state-var var-high">+32,3%</span></div>
-        <div class="state-row"><span class="state-uf">PI</span><span class="state-price">R$ 7,70</span><span class="state-var var-high">+32,8%</span></div>
-        <div class="state-row"><span class="state-uf">CE</span><span class="state-price">R$ 7,25</span><span class="state-var var-mid">+24,8%</span></div>
-        <div class="state-row"><span class="state-uf">RN</span><span class="state-price">R$ 7,10</span><span class="state-var var-mid">+22,8%</span></div>
-        <div class="state-row"><span class="state-uf">PB</span><span class="state-price">R$ 7,08</span><span class="state-var var-mid">+25,1%</span></div>
-        <div class="state-row"><span class="state-uf">PE</span><span class="state-price">R$ 6,98</span><span class="state-var var-mid">+25,1%</span></div>
-        <div class="state-row"><span class="state-uf">AL</span><span class="state-price">R$ 7,27</span><span class="state-var var-mid">+21,0%</span></div>
-        <div class="state-row"><span class="state-uf">SE</span><span class="state-price">R$ 7,57</span><span class="state-var var-high">+30,7%</span></div>
-        <div class="state-row"><span class="state-uf">BA</span><span class="state-price">R$ 8,07</span><span class="state-var var-high">+43,1%</span></div>
+        <div class="state-row"><span class="state-uf">MA</span><span class="state-price">R$ 7,09</span><span class="state-var var-high">+25,3%</span></div>
+        <div class="state-row"><span class="state-uf">PI</span><span class="state-price">R$ 7,27</span><span class="state-var var-high">+25,0%</span></div>
+        <div class="state-row"><span class="state-uf">CE</span><span class="state-price">R$ 6,85</span><span class="state-var var-mid">+17,7%</span></div>
+        <div class="state-row"><span class="state-uf">RN</span><span class="state-price">R$ 6,72</span><span class="state-var var-low">+16,0%</span></div>
+        <div class="state-row"><span class="state-uf">PB</span><span class="state-price">R$ 6,70</span><span class="state-var var-mid">+18,6%</span></div>
+        <div class="state-row"><span class="state-uf">PE</span><span class="state-price">R$ 6,61</span><span class="state-var var-mid">+18,6%</span></div>
+        <div class="state-row"><span class="state-uf">AL</span><span class="state-price">R$ 6,89</span><span class="state-var var-mid">+14,8%</span></div>
+        <div class="state-row"><span class="state-uf">SE</span><span class="state-price">R$ 7,16</span><span class="state-var var-high">+23,3%</span></div>
+        <div class="state-row"><span class="state-uf">BA</span><span class="state-price">R$ 8,24</span><span class="state-var var-high">+46,5%</span></div>
       </div>
     </div>
   </div>
 
-  <div class="footer">Fontes: ANP · Mundo Logística · ABICOM · Edenred Ticket Log · Petrobras · Investing.com — Atualizado: 27/abr/2026</div>
+  <div class="footer">Fontes: ANP · Mundo Logística (IPC.MLog) · ABICOM · Edenred Ticket Log (IPTL) · Petrobras · Trading Economics · CNN Brasil — Atualizado: 07/mai/2026</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -284,9 +305,29 @@ const tooltipBg=isDark?'#252523':'#ffffff';
 const tooltipBorder=isDark?'rgba(255,255,255,0.12)':'rgba(0,0,0,0.12)';
 
 // --- DIESEL ---
-const dLabels=['27/02','28/02','01/03','02/03','03/03','04/03','05/03','08/03','09/03','10/03','11/03','12/03','13/03','14/03','15/03','16/03','17/03','18/03','19/03','20/03','21/03','22/03','23/03','24/03','25/03','26/03','28/03','29/03','30/03','31/03','01/04','02/04','03/04','04/04','05/04','06/04','07/04','08/04','09/04','10/04','11/04','14/04','17/04','20/04','23/04'];
-const dValues=[5.64,5.64,5.62,5.66,5.68,5.78,5.91,6.07,6.21,6.25,6.31,6.58,6.63,6.76,6.76,6.79,6.87,6.88,6.97,7.07,7.15,7.21,7.23,7.28,7.26,7.28,7.28,7.31,7.33,7.31,7.38,7.41,7.43,7.45,7.46,7.46,7.46,7.50,7.54,7.57,7.60,7.71,7.72,7.71,7.71];
-const dEvents={'28/02':{label:'Guerra Irã',color:'#e24b4a'},'12/03':{label:'MP 1.340',color:'#378add'},'14/03':{label:'Petrobras +R$0,38',color:'#e24b4a'},'03/04':{label:'Petrobras nega CVM',color:'#378add'},'20/04':{label:'Defasagem 70%',color:'#e24b4a'}};
+const dLabels=[
+  '27/02','28/02','01/03','02/03','03/03','04/03','05/03','08/03','09/03','10/03',
+  '11/03','12/03','13/03','14/03','15/03','16/03','17/03','18/03','19/03','20/03',
+  '21/03','22/03','23/03','24/03','25/03','26/03','28/03','29/03','30/03','31/03',
+  '01/04','02/04','03/04','04/04','05/04','06/04','07/04','08/04','09/04','10/04',
+  '11/04','14/04','17/04','20/04','23/04','26/04','30/04','03/05'
+];
+const dValues=[
+  5.64,5.64,5.62,5.66,5.68,5.78,5.91,6.07,6.21,6.25,
+  6.31,6.58,6.63,6.76,6.76,6.79,6.87,6.88,6.97,7.07,
+  7.15,7.21,7.23,7.28,7.26,7.28,7.28,7.31,7.33,7.31,
+  7.38,7.41,7.43,7.45,7.46,7.46,7.46,7.50,7.54,7.57,
+  7.60,7.71,7.72,7.71,7.65,7.49,7.09,7.07
+];
+const dEvents={
+  '28/02':{label:'Guerra Irã',color:'#e24b4a'},
+  '12/03':{label:'MP 1.340',color:'#378add'},
+  '14/03':{label:'Petrobras +R$0,38',color:'#e24b4a'},
+  '03/04':{label:'Petrobras nega CVM',color:'#378add'},
+  '14/04':{label:'Pico R$ 7,71',color:'#e24b4a'},
+  '30/04':{label:'Recuo –R$0,62',color:'#639922'},
+  '03/05':{label:'Negoc. EUA–Irã',color:'#639922'}
+};
 const dBg=dValues.map((v,i)=>dEvents[dLabels[i]]?dEvents[dLabels[i]].color:'#ef9f27');
 
 new Chart(document.getElementById('chart-diesel').getContext('2d'),{
@@ -304,32 +345,34 @@ new Chart(document.getElementById('chart-diesel').getContext('2d'),{
 
 // --- BRENT ---
 const bLabels=[
-  '01/fev','03/fev','04/fev','05/fev','06/fev','07/fev',
-  '10/fev','11/fev','12/fev','13/fev','14/fev',
-  '17/fev','18/fev','19/fev','20/fev','21/fev',
-  '24/fev','25/fev','26/fev','27/fev','28/fev',
-  '03/mar','04/mar','05/mar','06/mar','07/mar',
-  '10/mar','11/mar','12/mar','13/mar','14/mar',
-  '17/mar','18/mar','19/mar','20/mar','21/mar',
-  '24/mar','25/mar','26/mar','27/mar','28/mar',
-  '31/mar','01/abr','02/abr','03/abr','04/abr',
-  '07/abr','08/abr','09/abr','10/abr','11/abr',
-  '14/abr','15/abr','16/abr','17/abr',
-  '22/abr','23/abr','24/abr','25/abr','27/abr'
+  '01/fev','03/fev','05/fev','07/fev',
+  '10/fev','12/fev','14/fev',
+  '17/fev','19/fev','21/fev',
+  '24/fev','26/fev','28/fev',
+  '03/mar','05/mar','07/mar',
+  '10/mar','12/mar','14/mar',
+  '17/mar','19/mar','21/mar',
+  '24/mar','26/mar','28/mar',
+  '31/mar','02/abr','04/abr',
+  '07/abr','09/abr','11/abr',
+  '14/abr','16/abr','22/abr',
+  '25/abr','27/abr','30/abr',
+  '04/mai','06/mai','07/mai'
 ];
 const bValues=[
-  71,71,70,68,69,70,
-  68,67,66,67,68,
-  68,69,70,70,72,
-  72,72,73,73,75,
-  76,80,87,91,96,
-  99,89,88,94,97,
-  106,108,106,113,116,
-  118,115,111,106,108,
-  106,105,104,106,107,
-  100,97,96,96,97,
-  96,95,91,90,
-  101,105,100,102,108
+  71,70,69,70,
+  68,66,68,
+  68,70,72,
+  72,73,75,
+  76,91,96,
+  99,88,97,
+  106,113,116,
+  118,111,108,
+  106,104,107,
+  100,96,97,
+  96,91,101,
+  102,108,112,
+  109,100,102
 ];
 
 new Chart(document.getElementById('chart-brent').getContext('2d'),{
@@ -340,7 +383,7 @@ new Chart(document.getElementById('chart-brent').getContext('2d'),{
     plugins:{legend:{display:false},tooltip:{backgroundColor:tooltipBg,borderColor:tooltipBorder,borderWidth:1,titleColor:textC,bodyColor:isDark?'#f0efe8':'#1a1a18',padding:8,callbacks:{title:(i)=>`Brent — ${i[0].label}`,label:(i)=>` US$ ${Number(i.raw).toFixed(2)}/barril`}}},
     scales:{
       x:{grid:{display:false},ticks:{color:textC,font:{size:8},maxRotation:45,autoSkip:true,maxTicksLimit:30}},
-      y:{min:60,max:130,grid:{color:gridC},border:{dash:[3,3]},ticks:{color:textC,font:{size:10},stepSize:10,callback:v=>'$'+Number(v).toFixed(0)}}
+      y:{min:60,max:135,grid:{color:gridC},border:{dash:[3,3]},ticks:{color:textC,font:{size:10},stepSize:10,callback:v=>'$'+Number(v).toFixed(0)}}
     }
   }
 });
